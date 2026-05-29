@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLS 2026 Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,1,400;9..144,1,600&family=Archivo:wght@400;500;600;700&display=swap');
+
+  :root {
+    --ink: #1a1c18;
+    --paper: #f4f1e9;
+    --paper-deep: #e8e3d6;
+    --moss: #4a5d3a;
+    --moss-light: #6b7d56;
+    --terra: #b5603f;
+    --terra-deep: #8f4a30;
+    --slate: #3d4a52;
+    --gold: #c08a3e;
+    --line: #cfc8b8;
+    --shadow: rgba(26, 28, 24, 0.12);
+    --done: #4a5d3a;
+    --now: #b5603f;
+    --next: #9a937f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Archivo', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(74, 93, 58, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 88%, rgba(181, 96, 63, 0.04) 0%, transparent 40%);
+  }
+
+  .shell { display: flex; max-width: 1400px; margin: 0 auto; }
+
+  /* ---------- Sidebar ---------- */
+  nav {
+    position: sticky; top: 0; height: 100vh; width: 250px; flex-shrink: 0;
+    padding: 38px 26px; border-right: 1px solid var(--line);
+    background: rgba(244, 241, 233, 0.7); backdrop-filter: blur(6px); overflow-y: auto;
+  }
+  .nav-brand { font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 4px; }
+  .nav-brand span { color: var(--moss); }
+  .nav-sub { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--moss-light); margin-bottom: 14px; }
+  .nav-date { font-size: 11px; color: var(--terra); font-weight: 600; margin-bottom: 30px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .nav-link { display: flex; align-items: baseline; gap: 11px; padding: 9px 0; color: var(--slate); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: all 0.2s ease; }
+  .nav-link:hover { color: var(--terra); padding-left: 6px; }
+  .nav-link.active { color: var(--moss); font-weight: 600; }
+  .nav-num { font-family: 'Fraunces', serif; font-size: 11px; color: var(--gold); font-weight: 600; width: 16px; flex-shrink: 0; }
+  .nav-legend { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .nav-legend .lg { display: flex; align-items: center; gap: 9px; font-size: 11.5px; color: var(--slate); margin-bottom: 9px; }
+  .nav-legend .sw { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+
+  main { flex: 1; min-width: 0; }
+
+  /* ---------- Hero ---------- */
+  header { padding: 76px 64px 50px; border-bottom: 2px solid var(--ink); position: relative; overflow: hidden; }
+  header::before { content: ""; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border: 1px solid var(--line); border-radius: 50%; opacity: 0.6; }
+  header::after { content: ""; position: absolute; top: -20px; right: -20px; width: 200px; height: 200px; border: 1px solid var(--line); border-radius: 50%; opacity: 0.4; }
+  .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--terra); font-weight: 600; margin-bottom: 18px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(42px, 5.6vw, 72px); line-height: 0.98; letter-spacing: -0.02em; margin-bottom: 20px; }
+  h1 em { font-style: italic; color: var(--moss); }
+  .lede { font-size: 17px; max-width: 600px; color: var(--slate); position: relative; z-index: 1; }
+  .hero-meta { display: flex; gap: 36px; margin-top: 38px; flex-wrap: wrap; }
+  .hero-meta div { position: relative; z-index: 1; }
+  .hero-meta .k { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; line-height: 1; }
+  .hero-meta .k em { font-style: italic; color: var(--terra); }
+  .hero-meta .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--moss-light); margin-top: 6px; }
+
+  /* ---------- Momentum strip ---------- */
+  .momentum { padding: 48px 64px; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+  .momentum::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: var(--moss); opacity: 0.22; }
+  .momentum .mh { font-size: 11px; text-transform: uppercase; letter-spacing: 0.26em; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .momentum h2 { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; margin-bottom: 26px; position: relative; z-index: 1; }
+  .momentum h2 em { font-style: italic; color: #c5d0b4; }
+  .wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; position: relative; z-index: 1; }
+  .win { padding: 16px 18px; background: rgba(244,241,233,0.06); border: 1px solid rgba(244,241,233,0.14); border-radius: 5px; display: flex; gap: 12px; align-items: flex-start; }
+  .win .ck { width: 20px; height: 20px; border-radius: 50%; background: var(--moss-light); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .win .ck svg { width: 11px; height: 11px; }
+  .win p { font-size: 13.5px; color: #ded9cc; }
+  .win p b { color: var(--paper); font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 58px 64px; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+  .sec-head { display: flex; align-items: flex-start; gap: 22px; margin-bottom: 34px; }
+  .sec-index { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--paper); background: var(--moss); width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+  .sec-title { font-family: 'Fraunces', serif; font-size: 33px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.05; }
+  .sec-tag { font-size: 13px; color: var(--moss-light); margin-top: 6px; font-weight: 500; }
+
+  /* ---------- Status pills ---------- */
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 9px; border-radius: 20px; vertical-align: middle; white-space: nowrap; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; }
+  .pill.done { background: rgba(74,93,58,0.13); color: var(--done); }
+  .pill.done::before { background: var(--done); }
+  .pill.now { background: rgba(181,96,63,0.14); color: var(--terra-deep); }
+  .pill.now::before { background: var(--now); }
+  .pill.next { background: rgba(154,147,127,0.16); color: #6d6754; }
+  .pill.next::before { background: var(--next); }
+
+  /* ---------- Destination ---------- */
+  .dest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .dest { background: var(--paper); padding: 24px 22px; transition: background 0.25s ease; }
+  .dest:hover { background: var(--paper-deep); }
+  .dest .dn { font-family: 'Fraunces', serif; color: var(--gold); font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .dest p { font-size: 13.5px; color: var(--slate); }
+
+  /* ---------- Phases ---------- */
+  .phases { display: flex; flex-direction: column; }
+  .phase { display: grid; grid-template-columns: 140px 1fr; gap: 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .phase:first-child { border-top: 2px solid var(--ink); }
+  .phase-when { font-family: 'Fraunces', serif; font-weight: 600; font-size: 14px; color: var(--terra); padding-top: 2px; }
+  .phase-when span { display: block; font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--moss-light); margin-top: 4px; }
+  .phase-body h4 { font-size: 17px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  ul.clean { list-style: none; }
+  ul.clean li { position: relative; padding-left: 22px; margin-bottom: 9px; font-size: 14px; color: var(--slate); }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: var(--moss-light); border-radius: 1px; transform: rotate(45deg); }
+  ul.clean li.is-done { color: #7a8268; }
+  ul.clean li.is-done::before { background: var(--done); }
+
+  .callout { margin-top: 24px; background: var(--paper-deep); border-left: 3px solid var(--gold); padding: 20px 24px; border-radius: 0 4px 4px 0; }
+  .callout h5 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terra-deep); margin-bottom: 12px; font-weight: 700; }
+  .callout ul.clean li::before { background: var(--gold); }
+
+  /* ---------- License counter ---------- */
+  .license { margin-top: 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px 26px; }
+  .license-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .license-top h5 { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; }
+  .license-top .lc { font-size: 12px; color: var(--moss-light); font-weight: 600; }
+  .license-top .lc b { color: var(--terra); font-family: 'Fraunces', serif; font-size: 15px; }
+  .seats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .seat { width: 58px; height: 62px; border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .seat svg { width: 20px; height: 20px; }
+  .seat.have { background: var(--moss); color: var(--paper); }
+  .seat.need { background: transparent; border: 1.5px dashed var(--terra); color: var(--terra-deep); }
+  .license-note { margin-top: 14px; font-size: 12.5px; color: var(--slate); }
+  .license-note b { color: var(--terra-deep); }
+
+  /* ---------- Revit task board ---------- */
+  .board { margin-top: 26px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .board-bucket { background: var(--ink); color: var(--paper); padding: 11px 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .board-bucket span { color: var(--gold); font-family: 'Fraunces', serif; letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .trow { display: grid; grid-template-columns: 1fr 120px 96px; gap: 14px; padding: 13px 20px; border-top: 1px solid var(--line); background: var(--paper); align-items: center; }
+  .trow:hover { background: var(--paper-deep); }
+  .trow .tn { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+  .trow .tn small { display: block; color: var(--moss-light); font-weight: 600; font-size: 11px; margin-top: 2px; }
+  .trow .td { font-size: 12px; color: var(--slate); font-weight: 600; }
+  .trow .tdur { font-size: 11px; color: var(--moss-light); text-align: right; }
+
+  /* ---------- Blocks ---------- */
+  .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .block { background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 24px 24px 22px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .block:hover { transform: translateY(-3px); box-shadow: 0 12px 28px var(--shadow); }
+  .block h4 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  .block .dot { color: var(--terra); }
+
+  /* ---------- Steps ---------- */
+  .steps { counter-reset: step; display: flex; flex-direction: column; gap: 14px; }
+  .step { display: grid; grid-template-columns: 54px 1fr; gap: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 22px 24px; align-items: start; }
+  .step-num { counter-increment: step; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; color: var(--moss); line-height: 1; }
+  .step-num::before { content: counter(step, decimal-leading-zero); }
+  .step h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+  .step .swhen { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 600; margin-bottom: 11px; }
+
+  .principle { margin-top: 24px; text-align: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: var(--moss); padding: 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* ---------- Quarters ---------- */
+  .quarters { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .quarter { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 24px 22px; position: relative; overflow: hidden; }
+  .quarter.is-current { outline: 2px solid var(--terra); outline-offset: 2px; }
+  .quarter::after { content: ""; position: absolute; bottom: -40px; right: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--moss); opacity: 0.25; }
+  .quarter .qn { font-family: 'Fraunces', serif; font-size: 13px; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .quarter .qn .badge { font-family: 'Archivo', sans-serif; font-size: 8.5px; letter-spacing: 0.12em; background: var(--terra); color: var(--paper); padding: 2px 7px; border-radius: 10px; }
+  .quarter .qt { font-family: 'Fraunces', serif; font-size: 25px; font-weight: 600; margin-bottom: 16px; }
+  .quarter ul { list-style: none; position: relative; z-index: 1; }
+  .quarter li { font-size: 12.5px; padding: 7px 0 7px 16px; position: relative; color: #d8d3c5; border-top: 1px solid rgba(244,241,233,0.12); }
+  .quarter li:first-child { border-top: none; }
+  .quarter li.qdone { color: #8fa07a; }
+  .quarter li::before { content: "›"; position: absolute; left: 0; color: var(--terra); font-weight: 700; }
+  .quarter li.qdone::before { content: "✓"; color: var(--moss-light); font-size: 10px; }
+
+  /* ---------- Keep alive ---------- */
+  .keepalive { background: var(--moss); color: var(--paper); border: none; }
+  .keepalive .sec-title, .keepalive .sec-tag { color: var(--paper); }
+  .keepalive .sec-index { background: var(--paper); color: var(--moss); }
+  .keepalive ul.clean li { color: #e4e8dc; }
+  .keepalive ul.clean li::before { background: var(--gold); }
+
+  footer.sig { padding: 32px 64px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--moss-light); }
+  footer.sig strong { font-family: 'Fraunces', serif; color: var(--ink); font-weight: 600; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    header { padding: 52px 26px 38px; }
+    section, .momentum { padding: 42px 26px; }
+    footer.sig { padding: 26px; }
+    .phase { grid-template-columns: 1fr; gap: 10px; }
+    .step { grid-template-columns: 1fr; gap: 8px; }
+    .trow { grid-template-columns: 1fr; gap: 4px; }
+    .trow .tdur { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ NAV ============ -->
+  <nav>
+    <div class="nav-brand">GLS <span>Landscape</span><br>Architecture</div>
+    <div class="nav-sub">2026 Roadmap</div>
+    <div class="nav-date">Updated · Mid-Q2 2026</div>
+    <a class="nav-link" href="#destination"><span class="nav-num">00</span> Destination</a>
+    <a class="nav-link" href="#revit"><span class="nav-num">01</span> CAD &rarr; Revit</a>
+    <a class="nav-link" href="#efficiency"><span class="nav-num">02</span> Efficiency &amp; Hours</a>
+    <a class="nav-link" href="#people"><span class="nav-num">03</span> People &amp; Leadership</a>
+    <a class="nav-link" href="#software"><span class="nav-num">04</span> Software &amp; Tech</a>
+    <a class="nav-link" href="#office"><span class="nav-num">05</span> Office Environment</a>
+    <a class="nav-link" href="#marketing"><span class="nav-num">06</span> Marketing &amp; Pipeline</a>
+    <a class="nav-link" href="#ai"><span class="nav-num">07</span> AI &amp; Automation</a>
+    <a class="nav-link" href="#quarters"><span class="nav-num">08</span> Quarter View</a>
+    <div class="nav-legend">
+      <div class="lg"><span class="sw" style="background:var(--done)"></span> Done</div>
+      <div class="lg"><span class="sw" style="background:var(--now)"></span> In progress</div>
+      <div class="lg"><span class="sw" style="background:var(--next)"></span> Upcoming</div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <header>
+      <div class="eyebrow">Annual Firm Plan</div>
+      <h1>Building the<br><em>firm we want</em><br>by year-end.</h1>
+      <p class="lede">A working plan across technology, people, office, marketing, and AI. Every initiative ladders up to a single destination, organized into phases you can actually work from.</p>
+      <div class="hero-meta">
+        <div><div class="k">07</div><div class="l">Initiatives</div></div>
+        <div><div class="k">4</div><div class="l">Quarters</div></div>
+        <div><div class="k">Q4</div><div class="l">Revit Default</div></div>
+        <div><div class="k">1</div><div class="l">Shared Destination</div></div>
+      </div>
+    </header>
+
+    <!-- ============ MOMENTUM ============ -->
+    <div class="momentum">
+      <div class="mh">Strides Made</div>
+      <h2>The groundwork is <em>already done.</em></h2>
+      <div class="wins">
+        <div class="win"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><p><b>All workstations upgraded</b> to handle Revit.</p></div>
+        <div class="win"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><p><b>Migrated to Monograph</b> with a sophisticated budget-tracking system.</p></div>
+        <div class="win"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><p><b>Proposal pipeline document</b> created and in use.</p></div>
+        <div class="win"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><p><b>Best source projects</b> for Revit details identified.</p></div>
+        <div class="win"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><p><b>Cabinets cleared</b> for active sample storage.</p></div>
+        <div class="win"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><p><b>Adobe, Rhino &amp; core software</b> standardized and set.</p></div>
+      </div>
+    </div>
+
+    <!-- ============ 00 DESTINATION ============ -->
+    <section id="destination">
+      <div class="sec-head">
+        <div class="sec-index">00</div>
+        <div>
+          <div class="sec-title">Where We Want to Be</div>
+          <div class="sec-tag">The destination, so every initiative points somewhere</div>
+        </div>
+      </div>
+      <div class="dest-grid">
+        <div class="dest"><div class="dn">TECHNOLOGY</div><p>CDs produced primarily in Revit, with a complete, reusable detail library and a clear office standard.</p></div>
+        <div class="dest"><div class="dn">HOURS</div><p>Overtime minimized &mdash; efficiency and automation absorbing the load instead of people's evenings.</p></div>
+        <div class="dest"><div class="dn">PEOPLE</div><p>A bench who can run projects and lead others, growing without burning out.</p></div>
+        <div class="dest"><div class="dn">OFFICE</div><p>An environment that supports focused work and reflects the quality of what we design.</p></div>
+        <div class="dest"><div class="dn">MARKETING</div><p>A real pipeline, repeatable proposals, and deepening client relationships.</p></div>
+        <div class="dest"><div class="dn">AI &amp; AUTOMATION</div><p>Used deliberately to remove low-value work, with clear guardrails around client data.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 REVIT ============ -->
+    <section id="revit">
+      <div class="sec-head">
+        <div class="sec-index">01</div>
+        <div>
+          <div class="sec-title">CAD to Revit Transition</div>
+          <div class="sec-tag">The largest technical lift of the year &mdash; phased, and well underway</div>
+        </div>
+      </div>
+
+      <div class="license">
+        <div class="license-top">
+          <h5>Revit Licenses</h5>
+          <div class="lc">Current: <b>4 of 7</b> &middot; Closing the gap end of July</div>
+        </div>
+        <div class="seats">
+          <div class="seat have"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Active</div>
+          <div class="seat have"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Active</div>
+          <div class="seat have"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Active</div>
+          <div class="seat have"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f1e9" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Active</div>
+          <div class="seat need">+ Jul</div>
+          <div class="seat need">+ Jul</div>
+          <div class="seat need">+ Jul</div>
+        </div>
+        <div class="license-note">Purchase the remaining <b>3 seats end of July</b> so the whole office is licensed. Goal: meaningful headway on the transition before that date, so the new seats land on a team that's ready to use them.</div>
+      </div>
+
+      <div class="phases" style="margin-top:30px;">
+        <div class="phase">
+          <div class="phase-when">Done<span>Foundation</span></div>
+          <div class="phase-body">
+            <h4>Set the standard <span class="pill done">Complete</span></h4>
+            <ul class="clean">
+              <li class="is-done">Workstations upgraded to Revit-ready spec.</li>
+              <li class="is-done">Best source projects for pulling details identified.</li>
+              <li>Confirm the GLS Revit template: title blocks, sheet standards, line weights, text and dimension styles, view templates.</li>
+              <li>Lock folder and file-naming conventions to mirror the S: drive structure.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-when">Now &ndash; end Jul<span>Detail Library</span></div>
+          <div class="phase-body">
+            <h4>Build the library, category by category <span class="pill now">In progress</span></h4>
+            <ul class="clean">
+              <li>Master Revit Details List prepared and expanded beyond paving (see board below).</li>
+              <li><b>Category 01 &mdash; Paving:</b> all best details selected; Revit details complete by end of June.</li>
+              <li>Assign owners across the remaining categories and run the gathering period.</li>
+              <li>Rule: every new detail drawn on a live project gets added to the library in standard form.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-when">Aug &ndash; Q4<span>Rollout</span></div>
+          <div class="phase-body">
+            <h4>Make Revit the default for new work <span class="pill next">Upcoming</span></h4>
+            <ul class="clean">
+              <li>With all 7 seats live, move new project starts to Revit.</li>
+              <li>Keep legacy CAD projects in CAD &mdash; do not migrate mid-flight.</li>
+              <li>Pace internal training to the rollout; pair fast learners with the team.</li>
+              <li>By Q4, Revit is the default and the team is comfortable producing CDs in it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-bucket">Master Revit <span>Building the list &amp; assigning work</span></div>
+        <div class="trow"><div class="tn">Prepare Master Revit Details List, expanding beyond Paving<small>Alex Liu</small></div><div class="td">5/28 &rarr; 6/1</div><div class="tdur">3 days</div></div>
+        <div class="trow"><div class="tn">Gary &amp; Wendy review and edit the Master List<small>Gary &middot; Wendy</small></div><div class="td">6/1 &rarr; 6/4</div><div class="tdur">4 days</div></div>
+        <div class="trow"><div class="tn">Assign folks to work on the various categories<small>Alex Liu</small></div><div class="td">6/4 &rarr; 6/8</div><div class="tdur">3 days</div></div>
+        <div class="trow"><div class="tn">Working period &mdash; gathering details across all categories<small>Vicente &middot; Jeffrey &middot; Justin &middot; team</small></div><div class="td">6/8 &rarr; 7/6</div><div class="tdur">21 days</div></div>
+      </div>
+      <div class="board" style="margin-top:16px;">
+        <div class="board-bucket">Category 01 &mdash; Paving <span>Complete by end of June</span></div>
+        <div class="trow"><div class="tn">Finalize details selection &middot; Paving &mdash; Alyssa starts Revit details<small>Category 01</small></div><div class="td">5/28 &rarr; 6/19</div><div class="tdur">17 days</div></div>
+        <div class="trow"><div class="tn">01-1 Concrete Paving</div><div class="td">5/28 &rarr; 6/1</div><div class="tdur">3 days</div></div>
+        <div class="trow"><div class="tn">01-2 Joints &amp; 01-3 Unit Paver</div><div class="td">6/2 &rarr; 6/8</div><div class="tdur">5 days</div></div>
+        <div class="trow"><div class="tn">01-4 Edge Restraint &amp; 01-5 Surfacing</div><div class="td">6/9 &rarr; 6/16</div><div class="tdur">6 days</div></div>
+      </div>
+
+      <div class="callout">
+        <h5>Open Questions to Resolve Early</h5>
+        <ul class="clean">
+          <li>Revit alone, or Revit plus Civil 3D / Land F/X for grading and planting?</li>
+          <li>How do we handle consultant coordination with firms still in CAD?</li>
+          <li>What's the realistic per-person learning curve, and how do we budget that time without pushing overtime up?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 02 EFFICIENCY ============ -->
+    <section id="efficiency">
+      <div class="sec-head">
+        <div class="sec-index">02</div>
+        <div>
+          <div class="sec-title">Efficiency &amp; Hours</div>
+          <div class="sec-tag">Limit overtime by working smarter &mdash; quality preserved and enhanced, not traded away</div>
+        </div>
+      </div>
+      <div class="blocks">
+        <div class="block">
+          <h4><span class="dot">/</span> Limit Overtime</h4>
+          <ul class="clean">
+            <li>Treat sustained overtime as a signal of a process or staffing problem, not a default.</li>
+            <li>Use Monograph budget data to spot projects trending over hours early.</li>
+            <li>Smooth schedules across the team to avoid deadline pile-ups.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Automation as Leverage</h4>
+          <ul class="clean">
+            <li>Python scripts for Rhino and Revit to take repetitive modeling and documentation work off people's plates.</li>
+            <li>Extend the existing submittal / RFI automation pattern to more reporting.</li>
+            <li>Standard templates and the detail library so nobody rebuilds from scratch.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Quality, Preserved &amp; Enhanced</h4>
+          <ul class="clean">
+            <li>Efficiency gains reinvested into review, refinement, and craft &mdash; not just faster output.</li>
+            <li>A consistent detail standard so quality is built in, not policed at the end.</li>
+            <li>Capture what works after each project so the bar keeps rising.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <h5>The Throughline</h5>
+        <ul class="clean">
+          <li>Automate the repetitive, free up hours, reduce overtime, and spend the recovered time on quality. Each initiative below feeds this loop.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 PEOPLE ============ -->
+    <section id="people">
+      <div class="sec-head">
+        <div class="sec-index">03</div>
+        <div>
+          <div class="sec-title">People &amp; Leadership</div>
+          <div class="sec-tag">Build accelerating people into leaders &mdash; without burning them out</div>
+        </div>
+      </div>
+      <div class="blocks">
+        <div class="block">
+          <h4><span class="dot">/</span> Foundations</h4>
+          <ul class="clean">
+            <li>Define leadership at each level: project, technical, client-facing, mentorship.</li>
+            <li>A development conversation with each person on an accelerating track.</li>
+            <li>One or two concrete growth goals per person for the year.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Skill Building</h4>
+          <ul class="clean">
+            <li>PM fundamentals tied to real work: scope, schedule, fee, client comms.</li>
+            <li>Client-facing exposure &mdash; into meetings, then running portions of them.</li>
+            <li>Revit and detail-library ownership as a leadership proving ground.</li>
+            <li>Delegation practice: real ownership and the authority to match.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Accountability &amp; Care</h4>
+          <ul class="clean">
+            <li>Regular one-on-ones, not just review-cycle conversations.</li>
+            <li>A mid-year check on the growth goals.</li>
+            <li>Watch workload alongside growth so stretch doesn't become strain.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 SOFTWARE ============ -->
+    <section id="software">
+      <div class="sec-head">
+        <div class="sec-index">04</div>
+        <div>
+          <div class="sec-title">Software &amp; Technology</div>
+          <div class="sec-tag">The tool environment &mdash; much of it now settled</div>
+        </div>
+      </div>
+      <div class="blocks">
+        <div class="block">
+          <h4><span class="dot">/</span> Hardware <span class="pill done" style="margin-left:auto;">Mostly done</span></h4>
+          <ul class="clean">
+            <li class="is-done">All workstations upgraded to Revit-ready spec.</li>
+            <li>Upgrade all monitors next.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Software Stack <span class="pill done" style="margin-left:auto;">Set</span></h4>
+          <ul class="clean">
+            <li class="is-done">Adobe, Rhino, and core software standardized.</li>
+            <li class="is-done">Migrated to Monograph for project and budget tracking.</li>
+            <li>Purchase 3 more Revit seats end of July (4 &rarr; 7).</li>
+            <li>Resolve the Civil 3D / Land F/X question alongside Revit.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Infrastructure</h4>
+          <ul class="clean">
+            <li>Confirm the S: drive scales to Revit central models; check backup.</li>
+            <li>Confirm Teams configuration, including the auto-recording policy.</li>
+            <li>Document the standard machine setup so onboarding is repeatable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 OFFICE ============ -->
+    <section id="office">
+      <div class="sec-head">
+        <div class="sec-index">05</div>
+        <div>
+          <div class="sec-title">Office Environment</div>
+          <div class="sec-tag">Organization underway, comfort upgrades next</div>
+        </div>
+      </div>
+      <div class="blocks">
+        <div class="block">
+          <h4><span class="dot">/</span> Done</h4>
+          <ul class="clean">
+            <li class="is-done">Cabinets cleared out for active sample storage.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> In Progress <span class="pill now" style="margin-left:auto;">Now</span></h4>
+          <ul class="clean">
+            <li>Upgrade all monitors across the office.</li>
+            <li>Install a dimmer for the lights.</li>
+            <li>Complete the table project.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Next</h4>
+          <ul class="clean">
+            <li>Finish out the sample / material library organization.</li>
+            <li>Pin-up and review space; acoustics and comfort.</li>
+            <li>Anything that signals design quality to visiting clients.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 MARKETING ============ -->
+    <section id="marketing">
+      <div class="sec-head">
+        <div class="sec-index">06</div>
+        <div>
+          <div class="sec-title">Marketing, Clients &amp; Pipeline</div>
+          <div class="sec-tag">New website by end of Q2, plus a pipeline that becomes a managed habit</div>
+        </div>
+      </div>
+      <div class="blocks">
+        <div class="block">
+          <h4><span class="dot">/</span> New Website <span class="pill now" style="margin-left:auto;">End of Q2</span></h4>
+          <ul class="clean">
+            <li>Launch the new GLS website by the end of Q2.</li>
+            <li>Lead with the portfolio; make project work easy to browse.</li>
+            <li>Set it up so adding new projects stays simple going forward.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Pipeline <span class="pill now" style="margin-left:auto;">Live</span></h4>
+          <ul class="clean">
+            <li class="is-done">Proposal pipeline document created.</li>
+            <li>Keep it current: client, value, stage, next action, owner.</li>
+            <li>Review on a regular cadence, not only when an RFP lands.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Proposals &amp; Qualifications</h4>
+          <ul class="clean">
+            <li>Standardize the kit: templates, reusable bios, project sheets, fee structures, cover letters in the GLS voice.</li>
+            <li>Keep an organized portfolio so assembly is fast.</li>
+            <li>Capture lessons after each win and loss.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Relationships</h4>
+          <ul class="clean">
+            <li>Name priority clients and partners to deepen this year.</li>
+            <li>Identify targets not yet clients.</li>
+            <li>Plan deliberate touchpoints: check-ins, follow-through, referrals.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4><span class="dot">/</span> Goals to Quantify</h4>
+          <ul class="clean">
+            <li>Target proposals out and win rate.</li>
+            <li>Pipeline value to carry into next year.</li>
+            <li>Two or three relationships to convert or deepen.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 AI ============ -->
+    <section id="ai">
+      <div class="sec-head">
+        <div class="sec-index">07</div>
+        <div>
+          <div class="sec-title">AI &amp; Automation</div>
+          <div class="sec-tag">Remove low-value work and reduce overtime, while protecting firm data</div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h4>Keep the guardrails firm <span class="pill now">Standard set</span></h4>
+            <div class="swhen">Now</div>
+            <ul class="clean">
+              <li>Nothing AI produces goes out the door as-is. A person always reviews, edits, and signs off before anything reaches a client, consultant, or the record.</li>
+              <li>Hold the safe-handling pattern from the Python tools as office standard: configuration kept out, no company data wired into automated output.</li>
+              <li>Approved tools and accounts only &mdash; no improvising with personal logins.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h4>Python for Rhino &amp; Revit <span class="pill next">New focus</span></h4>
+            <div class="swhen">Q2 &ndash; Q3</div>
+            <ul class="clean">
+              <li>Scope repetitive Rhino tasks &mdash; geometry setup, exports, naming &mdash; for scripting.</li>
+              <li>Target Revit automation: detail placement, sheet setup, schedule and tag housekeeping.</li>
+              <li>Extend the existing submittal / RFI automation to more reporting.</li>
+              <li>Each script should give back measurable hours &mdash; track which ones do.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h4>Drafting &amp; document leverage</h4>
+            <div class="swhen">Ongoing</div>
+            <ul class="clean">
+              <li>The writing is ours. AI helps polish or rough out bullet points; it never replaces the firm's voice.</li>
+              <li>Document review, summarization, and first drafts of standards docs.</li>
+              <li>A shared library of effective prompts for recurring document types.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h4>Build internal know-how</h4>
+            <div class="swhen">Q3 &ndash; Q4</div>
+            <ul class="clean">
+              <li>Short internal sessions on what the tools do well and where they fail.</li>
+              <li>One or two in-house go-to people for AI and scripting questions.</li>
+              <li>Keep a running list of what worked, so adoption stays evidence-based.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="principle">Automation gives back hours. The hours go to quality and to people's evenings.</div>
+    </section>
+
+    <!-- ============ 08 QUARTERS ============ -->
+    <section id="quarters">
+      <div class="sec-head">
+        <div class="sec-index">08</div>
+        <div>
+          <div class="sec-title">The Year at a Glance</div>
+          <div class="sec-tag">Where each quarter sits &mdash; checks mark what's already done</div>
+        </div>
+      </div>
+      <div class="quarters">
+        <div class="quarter">
+          <div class="qn">QUARTER ONE</div>
+          <div class="qt">Foundation</div>
+          <ul>
+            <li class="qdone">Workstations upgraded</li>
+            <li class="qdone">Monograph migration</li>
+            <li class="qdone">Software stack set</li>
+            <li class="qdone">Sample cabinets cleared</li>
+            <li class="qdone">Pipeline doc created</li>
+          </ul>
+        </div>
+        <div class="quarter is-current">
+          <div class="qn">QUARTER TWO <span class="badge">WE ARE HERE</span></div>
+          <div class="qt">Build</div>
+          <ul>
+            <li class="qdone">Best Revit source projects picked</li>
+            <li>Master Details List &amp; paving complete</li>
+            <li>New website launched</li>
+            <li>Monitors upgraded &middot; light dimmer</li>
+            <li>Python scripting scoped for Rhino/Revit</li>
+            <li>Buy 3 Revit seats (end of July)</li>
+          </ul>
+        </div>
+        <div class="quarter">
+          <div class="qn">QUARTER THREE</div>
+          <div class="qt">Scale</div>
+          <ul>
+            <li>Detail library across categories</li>
+            <li>New starts moving to Revit</li>
+            <li>First scripts saving real hours</li>
+            <li>Mid-year leadership check</li>
+            <li>Pipeline reviewed; proposals flowing</li>
+          </ul>
+        </div>
+        <div class="quarter">
+          <div class="qn">QUARTER FOUR</div>
+          <div class="qt">Land It</div>
+          <ul>
+            <li>Revit the default for new work</li>
+            <li>Overtime measurably down</li>
+            <li>Rising staff visibly leading</li>
+            <li>Office improvements complete</li>
+            <li>Pipeline positioned for next year</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KEEP ALIVE ============ -->
+    <section id="keepalive" class="keepalive">
+      <div class="sec-head">
+        <div class="sec-index">&#8635;</div>
+        <div>
+          <div class="sec-title">Keeping It Alive</div>
+          <div class="sec-tag">A roadmap only works if it is revisited</div>
+        </div>
+      </div>
+      <ul class="clean">
+        <li>Assign an owner to each initiative; the Revit board already shows how well this works.</li>
+        <li>Review the whole roadmap once a quarter; move the status pills as reality changes.</li>
+        <li>Keep one short running status note per initiative rather than letting it go stale.</li>
+        <li>Protect office, development, and automation work from being crowded out by billable deadlines, and watch that the Revit ramp-up doesn't quietly push overtime back up.</li>
+      </ul>
+    </section>
+
+    <footer class="sig">
+      <div><strong>GLS Landscape | Architecture</strong> &middot; 2677 Mission Street, Suite 200, San Francisco</div>
+      <div>2026 Firm Roadmap &middot; Updated Mid-Q2</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+  const wrap = document.querySelectorAll('section');
+  wrap.forEach(s => s.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.06 });
+  wrap.forEach(s => io.observe(s));
+
+  const links = document.querySelectorAll('.nav-link');
+  const secs = [...document.querySelectorAll('section')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
